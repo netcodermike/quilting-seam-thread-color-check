@@ -1,0 +1,79 @@
+{
+  "panels": [
+    {
+      "id": "C",
+      "row": 1,
+      "col": 0,
+      "north": [
+        "gold",
+        "teal"
+      ],
+      "east": [
+        "teal",
+        "mint",
+        "gray"
+      ],
+      "south": [
+        "teal",
+        "gold"
+      ],
+      "west": [
+        "teal",
+        "mint",
+        "gray"
+      ]
+    },
+    {
+      "id": "A",
+      "row": 0,
+      "col": 0,
+      "north": [
+        "gray",
+        "gray",
+        "gray"
+      ],
+      "east": [
+        "navy",
+        "mint",
+        "navy"
+      ],
+      "south": [
+        "gold",
+        "mint",
+        "gold"
+      ],
+      "west": [
+        "gray",
+        "gray",
+        "gray"
+      ]
+    },
+    {
+      "id": "B",
+      "row": 0,
+      "col": 1,
+      "north": [
+        "rose",
+        "rose",
+        "rose"
+      ],
+      "east": [
+        "gray",
+        "gray",
+        "gray",
+        "gray"
+      ],
+      "south": [
+        "rose",
+        "rose",
+        "rose"
+      ],
+      "west": [
+        "navy",
+        "rose",
+        "navy",
+        "gold"
+      ]
+    }
+  ]
+}
