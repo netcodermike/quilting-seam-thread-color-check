@@ -52,7 +52,7 @@ def analyze(data):
             seams.append(dict(panel=name, neighbor=other_name, edge=side,
                               paired=min(len(left), len(right)), unpaired=abs(len(left) - len(right)),
                               mismatches=diffs))
-    return dict(panels=len(panels), seams=seams,
+    return dict(problem_seams=sum(bool(s["mismatches"] or s["unpaired"]) for s in seams), panels=len(panels), seams=seams,
                 mismatches=sum(len(seam["mismatches"]) for seam in seams),
                 unpaired=sum(seam["unpaired"] for seam in seams))
 
@@ -69,4 +69,5 @@ def render(report):
         lines.append(f'{label:<20} {seam["paired"]:>3}        {len(seam["mismatches"]):>3}        {seam["unpaired"]:>3}')
         for diff in seam["mismatches"]:
             lines.append(f'  Position {diff["at"]}  {diff["first"]} vs {diff["second"]}')
+    lines.append(f'Problem seams: {report["problem_seams"]}')
     return "\n".join(lines)

@@ -40,3 +40,22 @@ rejects({"panels": [panel, dict(panel, id="Same cell")]})
 rejects({"panels": [dict(panel, west=["teal"])]})
 
 print("Synthetic sample and edge cases passed.")
+
+root = Path(__file__).resolve().parent
+with TemporaryDirectory() as directory:
+    path = Path(directory) / "case.json"
+    data = json.loads((root / "sample.json").read_text(encoding="utf-8"))
+    data.update({'panels': [{'row': 0, 'col': 0, 'id': 'p0', 'north': ['A'], 'south': ['A'], 'east': ['B'], 'west': ['A']}, {'row': 0, 'col': 1, 'id': 'p1', 'north': ['A'], 'south': ['A'], 'east': ['B'], 'west': ['A']}]})
+    path.write_text(json.dumps(data), encoding="utf-8-sig")
+    args = [sys.executable, "app.py"] + [str(path)]
+    text = subprocess.check_output(args, cwd=root, timeout=30)
+    assert b"Problem seams:" in text
+    args.append("--json")
+    actual = json.loads(subprocess.check_output(args, cwd=root, timeout=30))
+    assert actual["problem_seams"] == 1, actual
+
+    data.update({'panels': []})
+    path.write_text(json.dumps(data), encoding="utf-8")
+    bad = subprocess.run(args, cwd=root, capture_output=True, timeout=30)
+    assert bad.returncode == 2 and bad.stderr and not bad.stdout, bad
+print("problem_seams and input validation passed.")
